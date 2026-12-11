@@ -584,6 +584,20 @@ h2 { font-size: 1.09rem; }
 @media (max-width:520px) {.center-hero {min-height:103px;padding:8px 11px;}.center-hero .impact-art {height:95px;max-height:95px;width:62px;}.center-hero .hero-value strong {font-size:clamp(1.7rem,6.6vw,2.1rem);}.model-select{padding:0;}}
 .center-types .section-top {margin:0 0 5px;}
 .diagnostic-sections {display:grid;gap:12px;}
+.feedback-options {display:grid;gap:9px;min-width:0;}
+.report-dialog:has(.feedback-options) .report-dialog-header {margin-bottom:6px;}
+@media (max-width:520px) {
+  .report-dialog:has(.feedback-options) {max-height:calc(100dvh - 28px);}
+}
+.feedback-options p {margin:0;line-height:1.45;}
+.feedback-options .btn {min-height:48px;width:100%;}
+.feedback-include {display:flex;align-items:center;gap:10px;min-height:44px;font-weight:600;cursor:pointer;}
+.feedback-include input {width:21px;height:21px;flex-shrink:0;margin:0;accent-color:var(--green);}
+.feedback-diagnostics {display:grid;min-width:0;gap:8px;}
+.feedback-diagnostics textarea {display:block;width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;resize:vertical;color:var(--ink);background:var(--bg);font: .83rem/1.4 monospace;}
+.feedback-options [role=status] {color:var(--green);}
+.feedback-public {border-top:1px solid var(--line);}
+.feedback-public .text-link {min-height:44px;padding:4px 0;}
 .diagnostic-sections h3 {font-size:.92rem;margin:0 0 5px;}
 .diagnostic-rows,.pop-spin-list {margin:0;}
 .diagnostic-rows>div,.pop-spin-list>div {display:grid;align-items:center;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:8px;min-height:34px;padding:4px 0;border-top:1px solid var(--line);font-size:.83rem;}

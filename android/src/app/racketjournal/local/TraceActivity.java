@@ -63,6 +63,7 @@ public final class TraceActivity extends Activity {
     private JournalStore store;
     private SensorRadio radio;
     private volatile byte[] page;
+    private volatile String feedbackForm;
     private volatile boolean dead;
     private boolean ready, awaitingResult, journalFiles;
     private int picker;
@@ -156,6 +157,8 @@ public final class TraceActivity extends Activity {
         ByteArrayOutputStream all = new ByteArrayOutputStream();
         try (InputStream input = getAssets().open("journal.html")) { copy(input, all, 16 * JournalData.MIB); }
         String html = new String(all.toByteArray(), StandardCharsets.UTF_8);
+        Matcher form = Pattern.compile("<meta name=\"feedback-form\" content=\"(https://tally\\.so/r/[-_a-zA-Z0-9]+)\">").matcher(html);
+        feedbackForm = form.find() ? form.group(1) : null;
         Matcher head = Pattern.compile("<head(?:\\s[^>]*)?>", Pattern.CASE_INSENSITIVE).matcher(html);
         if (!head.find()) throw JournalData.invalid();
         return html.substring(0, head.end()) + "<meta http-equiv=\"Content-Security-Policy\" content=\"" + POLICY + "\">" + html.substring(head.end());
@@ -165,7 +168,18 @@ public final class TraceActivity extends Activity {
         return u != null && DOCUMENT.equals(u.buildUpon().fragment(null).build().toString());
     }
 
-    private static boolean project(Uri u) { return u != null && (PROJECT.equals(u.toString()) || (PROJECT + "/").equals(u.toString()) || (PROJECT + "/releases").equals(u.toString()) || (PROJECT + "/releases/latest").equals(u.toString())); }
+    private boolean project(Uri u) {
+        if (u == null) return false;
+        String target = u.toString();
+        if (feedbackForm != null && target.startsWith(feedbackForm + "?diagnostics=")) {
+            String summary = u.getQueryParameter("diagnostics");
+            return target.length() <= 1800 && u.getFragment() == null && !target.contains("&")
+                    && summary != null && summary.matches("[A-Za-z0-9 ._=/\\n-]{1,600}");
+        }
+        return PROJECT.equals(target) || (PROJECT + "/").equals(target)
+                || (PROJECT + "/releases").equals(target) || (PROJECT + "/releases/latest").equals(target)
+                || (PROJECT + "/issues").equals(target) || target.equals(feedbackForm);
+    }
 
     private final class LocalClient extends WebViewClient {
         @Override public boolean shouldOverrideUrlLoading(WebView w, WebResourceRequest req) {

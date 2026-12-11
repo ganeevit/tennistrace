@@ -205,6 +205,14 @@
     about: ['About Tennis Trace','О Tennis Trace','Acerca de Tennis Trace'],
     aboutNotice: ['Tennis Trace is an independent, non-commercial project for keeping a personal tennis journal.','Tennis Trace — независимый некоммерческий проект для ведения личного теннисного дневника.','Tennis Trace es un proyecto independiente y sin ánimo de lucro para llevar un diario personal de tenis.'],
     project: ['Project website ↗','Страница проекта ↗','Página del proyecto ↗'],
+    feedback: ['Feedback','Обратная связь','Comentarios'],
+    feedbackPrivate: ['Send feedback with optional files. Tally asks for a reply email. No sign-in needed.','К отзыву можно прикрепить файлы. В форме Tally понадобится почта для ответа. Вход не требуется.','Puedes adjuntar archivos. Tally pide un correo para responder. No hace falta iniciar sesión.'],
+    feedbackForm: ['Open feedback form ↗','Открыть форму ↗','Abrir formulario ↗'],
+    feedbackPublic: ['Discuss on GitHub ↗','Обсудить на GitHub ↗','Comentar en GitHub ↗'],
+    publicIssue: ['GitHub is public. Omit personal details and backups.','На GitHub отзыв виден всем. Не публикуйте личные данные и копии журнала.','GitHub es público. Omite datos personales y copias de seguridad.'],
+    shortDiagnostics: ['Include diagnostics','Приложить диагностику','Adjuntar diagnóstico'],
+    copySummary: ['Copy summary','Скопировать сводку','Copiar resumen'],
+    feedbackSummary: ['Opening the form sends this summary to Tally in the link. It may stay in your browser history. No sessions are included.','При открытии формы эта сводка передаётся Tally в ссылке и может остаться в истории браузера. Тренировки в неё не входят.','Al abrir el formulario, el enlace envía este resumen a Tally y puede quedar en el historial del navegador. No incluye sesiones.'],
     loading: ['Opening your journal…','Открываем дневник…','Abriendo tu diario…'],
     retry: ['Try again','Повторить','Reintentar'],
     loadError: ['The journal could not be opened.','Не удалось открыть дневник.','No se pudo abrir el diario.'],
@@ -2497,6 +2505,81 @@
     if(state.method)state.method=null;else state.device=null;
     draw();window.scrollTo(0,0);return true;
   };
+  async function copyText(value,selectManual){
+    if(nativeStore){if(bridge('copy',{text:value})!==true)throw new Error();}
+    else if(navigator.clipboard&&typeof navigator.clipboard.writeText==='function')await navigator.clipboard.writeText(value);
+    else{selectManual(value);if(!document.execCommand('copy'))throw new Error();}
+  }
+  function feedbackSummary(){
+    var version=releaseInfo().appVersion;
+    var lines=['Tennis Trace '+(/^\d{1,4}\.\d{1,4}\.\d{1,4}$/.test(version)?version:'unknown')+' - '+(nativeStore?'Android':'HTML')];
+    if(nativeStore){
+      try{
+        var info=bridge('diagnostics'),bt=info.bluetooth||{};
+        if(natural(info.sdk)&&info.sdk<1000)lines.push('Android SDK '+info.sdk);
+        var major=/^\d{1,4}(?=\.|$)/.exec(info.webView||'');
+        if(major)lines.push('WebView '+major[0]);
+        if(typeof bt.enabled==='boolean')lines.push('Bluetooth '+(bt.enabled?'on':'off'));
+        if(typeof bt.permissionGranted==='boolean')lines.push('Bluetooth permission '+(bt.permissionGranted?'yes':'no'));
+      }catch(_){ /* The app version is useful even without system data. */ }
+    }else{
+      lines.push('Web Bluetooth '+(navigator.bluetooth?'yes':'no'),'Web Serial '+(navigator.serial?'yes':'no'));
+    }
+    var transport=window.TennisTraceTransport;
+    // observation() limits phase, stage and detail to known protocol codes.
+    // Do not share timestamps, identifiers, transfer contents or user text.
+    if(transport&&typeof transport.observation==='function')['PLAY','POP'].forEach(function(kind){
+      try{
+        var obs=transport.observation(kind);
+        if(!obs)return;
+        var stop=obs.lastStop||{},transfer=obs.lastTransfer||{};
+        var codes=[obs.phase||stop.code];
+        if(stop.code===obs.phase)codes.push(stop.stage,stop.detail);
+        if(transfer.error&&transfer.error===obs.phase)codes.push(transfer.stage,transfer.detail);
+        if(obs.clock&&obs.clock.status)codes.push(obs.clock.status);
+        var fields=codes.filter(function(c,i){return typeof c==='string'&&/^[a-zA-Z]{2,28}$/.test(c)&&codes.indexOf(c)===i;});
+        if(fields.length)lines.push(kind+' '+fields.join(' / '));
+      }catch(_){ /* Connection history may be unavailable. */ }
+    });
+    return lines.join('\n');
+  }
+  function openFeedback(){
+    var body=h('div','feedback-options'),intro=h('p','soft',t('feedbackPrivate'));
+    function external(label,url,cls){
+      var a=link(t(label),url,cls);a.rel='noopener noreferrer';
+      if(!nativeStore)a.target='_blank';
+      return a;
+    }
+    var form=document.querySelector('meta[name="feedback-form"]').content;
+    var open=external('feedbackForm',form,'btn primary');open.id='feedback-form';
+    var include=h('input'), details=h('div','feedback-diagnostics'), preview=h('textarea'), status=h('p','aside');
+    include.type='checkbox';include.autocomplete='off';include.id='feedback-include';
+    details.id='feedback-preview';details.hidden=true;include.setAttribute('aria-controls',details.id);
+    status.setAttribute('role','status');status.hidden=true;
+    preview.readOnly=true;preview.setAttribute('aria-label',t('diagCopyPreview'));
+    include.addEventListener('change',function(){
+      status.hidden=true;details.hidden=!include.checked;intro.hidden=include.checked;
+      copy.hidden=!include.checked;
+      preview.value=include.checked?feedbackSummary():'';
+      preview.rows=1;
+      preview.style.height='auto';
+      if(include.checked)preview.style.height=(preview.scrollHeight+3)+'px';
+      open.href=include.checked?form+'?diagnostics='+encodeURIComponent(preview.value):form;
+    });
+    var copy=button(t('copySummary'),async function(){
+      if(!preview.value)return;
+      function select(){preview.focus();preview.select();}
+      copy.disabled=true;
+      try{await copyText(preview.value,select);status.textContent=t('copied');}
+      catch(_){select();status.textContent=t('copyManually');}
+      finally{copy.disabled=false;status.hidden=false;}
+    },'guide-link');
+    copy.hidden=true;
+    add(details,preview,h('p','aside',t('feedbackSummary')));
+    add(body,add(h('label','feedback-include'),include,h('span','',t('shortDiagnostics'))),intro,
+      details,open,copy,status,add(h('div','feedback-public'),external('feedbackPublic','https://github.com/ganeevit/tennistrace/issues','text-link'),h('p','aside',t('publicIssue'))));
+    reportDialog(t('feedback'),body);
+  }
   function diagPanel(){
     var box=h('div','stack'),content=h('div','diagnostic-sections'),feedback=h('p','soft'),output='',generation=0,manual;
     feedback.setAttribute('role','status');feedback.hidden=true;
@@ -2599,15 +2682,13 @@
       if(!output)return;var value=output,epoch=generation,focusButton=false;
       copyButton.disabled=true;
       try{
-        if(nativeStore){if(bridge('copy',{text:value})!==true)throw new Error();}
-        else if(navigator.clipboard&&typeof navigator.clipboard.writeText==='function')await navigator.clipboard.writeText(value);
-        else{selectManual(value);if(!document.execCommand('copy'))throw new Error();}
+        await copyText(value,selectManual);
         if(epoch===generation&&box.isConnected){if(manual){hideManual();focusButton=true;}say('copied');}
       }catch(_){if(epoch===generation&&box.isConnected){selectManual(value);say('copyManually');}}
       finally{if(epoch===generation){copyButton.disabled=!output;if(focusButton)copyButton.focus();}}
     }
     var copyButton=button(t('copy'),copy,'guide-link');
-    add(box,content,add(h('div','report-links'),button(t('refreshData'),read,'guide-link'),copyButton),feedback);read();return box;
+    add(box,content,add(h('div','report-links'),button(t('refreshData'),read,'guide-link'),copyButton,button(t('feedback'),openFeedback,'guide-link')),feedback);read();return box;
   }
   function journalRestoreMenu(){
     var body=h('div','restore-choices'),accept='.json,.sqlite,.sqlite3,.db,application/json,application/vnd.sqlite3';
@@ -2650,7 +2731,8 @@
     var save=button(t('export'),function(){if(nativeStore)nativeAction('exportSqlite');else exportBackup();},'menu-button');save.title=t(nativeStore?'saveSqliteHelp':'saveJsonHelp');
     var restore=button(t('restoreMenu'),journalRestoreMenu,'menu-button');
     add(restore,h('small','restore-types',nativeStore?t('journalOrPop'):'Tennis Trace / POP'));
-    add(actions,save,restore,button(t('diagnostics'),function(){reportDialog(t('diagnostics'),diagPanel());},'menu-button'));add(rows,actions);
+    add(actions,save,restore,button(t('diagnostics'),function(){reportDialog(t('diagnostics'),diagPanel());},'menu-button'),
+      button(t('feedback'),openFeedback,'menu-button'));add(rows,actions);
     var meta=document.getElementById('about-local');if(meta){clear(meta);
       var version=releaseInfo(), versionText=t('appRelease',{version:version.appVersion});
       if(nativeStore && natural(version.versionCode))versionText+=' · '+t('appBuildNumber',{code:version.versionCode});

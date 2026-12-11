@@ -12,6 +12,12 @@ Tennis Trace is an offline tennis journal for a Babolat PLAY connected racket or
 
 Download the Android APK or the standalone HTML reader from the project’s release section. [GitHub Releases](https://github.com/ganeevit/tennistrace/releases)
 
+## Feedback
+
+Share suggestions or report problems in [GitHub Issues](https://github.com/ganeevit/tennistrace/issues) or use the [feedback form](https://tally.so/r/QoAr9Y) without signing in. In the Android app or standalone HTML file, choose **Data → Feedback → Open feedback form**. You can attach up to five files of up to 10 MB each. The form asks for your message and an email for replies.
+
+The form opens in your browser. Select **Include diagnostics** to preview a short summary. Opening the form sends that summary to Tally in the link, which may remain in your browser history. The checkbox is off by default. The summary excludes training records. GitHub issues are public, so keep personal details and journal backups out of them.
+
 ## Screenshots
 
 [Android](#android) · [Standalone HTML](#html) · [Full gallery](docs/screens/en/README.md)
@@ -212,9 +218,7 @@ Open a workout to explore shot types, spin, impact zones and changes through a P
 
 Mark favorites, filter by date and keep match details alongside the sensor record. You can record singles or doubles, per-set scores and tiebreaks, partners and opponents, court surface and how the session felt. Trends summarize the measurements available across your sessions.
 
-Android keeps the journal and original recordings in local SQLite storage. No account is required. The Android app has no internet permission. In Data, Android saves a SQLite backup that the browser can open. The standalone HTML exports JSON. Android can restore either supported journal format. The restore picker also accepts earlier journals and POP activity archives. You choose where a backup is saved. SQLite backups expose the `sessions` and `play_strokes` tables for your own queries. PLAY rows are numbered from 1 within each session. [SQLite schema](storage/schema.sql) The SQLite backup also includes receipts for PLAY power-ups that recorded no events. After a JSON restore, the next sync can verify any such recordings still on the racket.
-
-We welcome all feedback from owners of compatible devices.
+Android keeps the journal and original recordings in local SQLite storage. No account is required. The app has no internet permission. Sending feedback opens your browser and requires internet access. In Data, Android saves a SQLite backup that the browser can open. The standalone HTML exports JSON. Android can restore either supported journal format. The restore picker also accepts earlier journals and POP activity archives. You choose where a backup is saved. SQLite backups expose the `sessions` and `play_strokes` tables for your own queries. PLAY rows are numbered from 1 within each session. [SQLite schema](storage/schema.sql) The SQLite backup also includes receipts for PLAY power-ups that recorded no events. After a JSON restore, the next sync can verify any such recordings still on the racket.
 
 ## Standalone reader and local website
 

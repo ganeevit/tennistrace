@@ -12,6 +12,12 @@ Tennis Trace es un diario de tenis sin conexión para la raqueta Babolat PLAY o 
 
 El APK para Android y el lector HTML independiente están en la sección de versiones del proyecto. [Descargar desde GitHub Releases](https://github.com/ganeevit/tennistrace/releases)
 
+## Comentarios
+
+Puedes enviar sugerencias o avisos de errores en [GitHub Issues](https://github.com/ganeevit/tennistrace/issues) o usar el [formulario de comentarios](https://tally.so/r/QoAr9Y) sin iniciar sesión. En la aplicación de Android y en el archivo HTML independiente, abre **Datos → Comentarios → Abrir formulario**. Puedes adjuntar hasta cinco archivos de 10 MB cada uno. El formulario pide un mensaje y un correo para responderte.
+
+El formulario se abre en el navegador. Marca **Adjuntar diagnóstico** para revisar el resumen. Al abrir el formulario, el enlace envía el resumen a Tally y puede quedar en el historial del navegador. La casilla está desmarcada por defecto. El resumen no incluye entrenamientos. Los comentarios en GitHub son públicos. Evita publicar datos personales o copias de seguridad del diario.
+
 ## Capturas de pantalla
 
 [Android](#android) · [HTML sin conexión](#html) · [Galería completa](docs/screens/es/README.md)
@@ -212,9 +218,7 @@ Abre un entrenamiento PLAY para explorar los tipos de golpe, el efecto, las zona
 
 Marca tus sesiones favoritas y filtra el historial por fechas. Para un partido, puedes anotar si fue individual o de dobles, los parciales de cada set y del desempate, las parejas y los rivales, la superficie y cómo te sentiste. La pantalla de tendencias reúne las mediciones disponibles de tus sesiones.
 
-Android guarda el diario y las grabaciones originales en una base SQLite local. No hace falta una cuenta. La aplicación de Android carece de permiso de acceso a internet. En Datos, Android guarda una copia SQLite que puedes abrir en el navegador. El HTML autónomo exporta JSON. Android permite restaurar el diario en ambos formatos. El selector también admite diarios anteriores compatibles y archivos de actividades POP. Tú eliges dónde guardar la copia. Las copias SQLite permiten consultar directamente las tablas `sessions` y `play_strokes`. Las filas de PLAY se numeran a partir de 1 en cada sesión. [Esquema de SQLite](storage/schema.sql) La copia SQLite también conserva las confirmaciones de los encendidos de PLAY sin eventos. Tras restaurar un archivo JSON, la siguiente sincronización puede volver a comprobar esas grabaciones si siguen en la raqueta.
-
-Agradecemos cualquier comentario de los propietarios de dispositivos compatibles.
+Android guarda el diario y las grabaciones originales en una base SQLite local. No hace falta una cuenta. La aplicación no tiene permiso de acceso a internet. Para enviar comentarios, abre el navegador y necesita conexión. En Datos, Android guarda una copia SQLite que puedes abrir en el navegador. El HTML autónomo exporta JSON. Android permite restaurar el diario en ambos formatos. El selector también admite diarios anteriores compatibles y archivos de actividades POP. Tú eliges dónde guardar la copia. Las copias SQLite permiten consultar directamente las tablas `sessions` y `play_strokes`. Las filas de PLAY se numeran a partir de 1 en cada sesión. [Esquema de SQLite](storage/schema.sql) La copia SQLite también conserva las confirmaciones de los encendidos de PLAY sin eventos. Tras restaurar un archivo JSON, la siguiente sincronización puede volver a comprobar esas grabaciones si siguen en la raqueta.
 
 ## Lector independiente y sitio local
 

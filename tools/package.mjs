@@ -178,6 +178,11 @@ async function writeAtomic(file, data) {
 
 async function build() {
   const [template, rawNotices] = await Promise.all([read('web/index.html'), read('notices.json')]);
+  // Only a public respondent URL belongs in the shared HTML and APK.
+  const form = template.match(/<meta name="feedback-form" content="([^"]*)">/)?.[1];
+  if (!/^https:\/\/tally\.so\/r\/[a-zA-Z0-9_-]+$/.test(form)) {
+    throw new Error('Expected a public Tally response link without parameters');
+  }
   const version = template.match(/<meta name="application-version" content="(\d+\.\d+\.\d+)">/);
   if (!version) throw new Error('Missing Tennis Trace application version');
   const filename = `TennisTrace-${version[1]}.html`;
