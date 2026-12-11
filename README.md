@@ -64,7 +64,7 @@ Screens from the Android app.
 
 **Forehand and backhand impact maps and playing-hand settings**
 
-On the impact map, match each coloured zone to its row to see where you hit. A brighter fill means more hits. Choose your playing hand and speed unit in Data.
+Brighter blue marks the zones you hit more often. Tap a zone on the strings or its number in the list to see the hit count and percentage. Choose your playing hand and speed unit in Data.
 
 <p align="center">
 <a href="docs/screens/android/en/impact-forehand.png"><picture>

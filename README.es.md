@@ -64,7 +64,7 @@ Pantallas de la aplicación para Android.
 
 **Mapas de derecha y revés y selección de la mano de juego**
 
-En el mapa, cada zona del cordaje tiene el mismo color que su fila en la lista. Un color más intenso indica más impactos. En Datos puedes elegir la mano con la que juegas y la unidad de velocidad.
+Cuanto más claro es el azul del cordaje, más impactos hubo en esa zona. Toca una zona o su número en la lista para ver la cantidad y el porcentaje de impactos. En Datos puedes elegir la mano con la que juegas y la unidad de velocidad.
 
 <p align="center">
 <a href="docs/screens/android/es/impact-forehand.png"><picture>

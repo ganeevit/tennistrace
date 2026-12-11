@@ -1453,6 +1453,12 @@
     handle:'M131.5 125.5 A54.5 64.2 0 0 1 48.5 125.5 L72 102 A25.5 25.5 0 0 0 108 102 Z',
     left:'M48.5 125.5 A54.5 64.2 0 0 1 48.5 42.5 L72 66 A25.5 25.5 0 0 0 72 102 Z'
   };
+  function impactFill(hits,total){
+    if(!hits)return '#0b2030';
+    // Keep the scale fixed across shots and expand small shares near the rim.
+    var intensity=Math.log1p(32*hits/total)/Math.log(33);
+    return 'hsl(201, 94%, '+(8+80*intensity)+'%)';
+  }
   function racket(c,interactive,forceKind){
     var kind=scopeSide(forceKind||state.reportKind),side=kind==='forehand'||kind==='backhand',hand=prefs.hand==='left'?-1:1;
     var angle=side?(kind==='forehand'?90:-90)*hand:0,id='strings-'+(++racketSeq);
@@ -1475,7 +1481,7 @@
       var zone=svg('g',{'data-impact-zone':zoneKey(z,kind)});
       var surface=z==='center'?svg('circle',{cx:90,cy:84,r:25.5}):svg('path',{d:stringSectors[axis]});
       surface.setAttribute('class','impact-sector');
-      surface.setAttribute('fill-opacity',c.values[z]?(.26+.70*Math.sqrt(c.values[z]/c.total)):0);
+      surface.setAttribute('fill',impactFill(c.values[z],c.total));
       add(net,add(zone,surface));
       if(!interactive)return;
       var selected=(state.impactZone||'center')===z;
@@ -1486,13 +1492,14 @@
       zone.addEventListener('click',choose);
       zone.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();choose();}});
       if(selected){outline=surface.cloneNode(false);outline.setAttribute('class','impact-selection');outline.setAttribute('aria-hidden','true');}
-      var point=points[axis],pin=svg('g',{'data-impact-zone':zoneKey(z,kind),'data-empty':String(!c.values[z]),
+      var point=points[axis];
+      var label=svg('text',{x:0,y:.5,'text-anchor':'middle','dominant-baseline':'central',class:'impact-pin-number',
         transform:'translate('+point[0]+' '+point[1]+') rotate('+(-angle)+')'});
-      var label=svg('text',{x:0,y:.5,'text-anchor':'middle','dominant-baseline':'central',class:'impact-pin-number'});label.textContent=n(i+1);
-      add(pins,add(pin,svg('circle',{r:12.6,class:'impact-pin'}),label));
+      label.textContent=n(i+1);
+      add(pins,label);
     });
     var lines='';for(var x=35;x<=146;x+=5.5)lines+='M'+x+' 16v137 ';for(var y=18;y<=151;y+=5.5)lines+='M33 '+y+'h114 ';
-    add(net,svg('path',{d:lines,fill:'none',stroke:'#b2cdd5','stroke-width':.5,'stroke-opacity':.35,'pointer-events':'none','aria-hidden':'true'}));
+    add(net,svg('path',{d:lines,fill:'none',stroke:'#d4f0ff','stroke-width':.5,'stroke-opacity':.17,'pointer-events':'none','aria-hidden':'true'}));
     add(g,net);if(outline)add(g,outline);if(interactive)add(g,pins);
     return add(el,g);
   }
@@ -1510,7 +1517,7 @@
     share.id='impact-scale-share';hits.id='impact-scale-hits';add(card,add(top,summary,add(unit,share,hits)));
     var zones=h('ol','map-zones');ZONES.forEach(function(z,i){
       var pick=h('button','map-zone-row');pick.type='button';pick.id='map-zone-'+z;pick.setAttribute('aria-pressed',String(z===sel));
-      pick.dataset.impactZone=zoneKey(z);pick.dataset.empty=String(!c.values[z]);
+      pick.dataset.impactZone=zoneKey(z);
       var amount=c.total?(showHits?n(c.values[z]):n(c.values[z]*100/c.total,1)+'%'):'—';
       pick.title=zoneLabel(z)+' · '+n(c.values[z])+' / '+n(c.total);pick.setAttribute('aria-label',pick.title);
       add(pick,h('span','zone-number',n(i+1)),h('span','zone-name',zoneLabel(z)),h('strong','zone-amount',amount));
@@ -3444,7 +3451,7 @@
   Object.assign(words,{
     spinCoverage:['Spin classified for {n} of {total} strokes. All shares use the {total} strokes selected.','Тип вращения известен для {n} из {total} ударов. Доли рассчитаны от всех выбранных ударов ({total}).','Efecto clasificado en {n} de {total} golpes. Las proporciones usan los {total} golpes seleccionados.'],
     upperFace:['Top','Верх','Arriba'],lowerFace:['Bottom','Низ','Abajo'],
-    zoneColor:['Colours match the list. Brighter zones received more hits.','Цвета зон совпадают со списком. Чем ярче зона, тем больше попаданий.','Los colores coinciden con la lista. Más intensidad indica más impactos.'],
+    zoneColor:['The brighter the blue, the more often you hit that zone. Tap a zone for details.','Чем ярче голубая заливка, тем чаще мяч попадал в эту зону. Нажмите на зону для подробностей.','Cuanto más claro es el azul, más impactos hubo en esa zona. Toca una zona para ver los detalles.'],
     activityPoints:['PLAY activity points','Очки активности PLAY','Puntos de actividad PLAY'],activityCoverage:['Positive speed readings: {n} / {total} strokes','Положительные показания скорости: {n} / {total} ударов','Mediciones de velocidad positivas: {n} / {total} golpes'],
     technique:['Technique','Техника','Técnica'],centerLocated:['Center hits / located shots','Центр / удары с известной зоной','Impactos centrales / golpes localizados'],
     formTitle:['Tennis Trace form','Форма Tennis Trace','Forma Tennis Trace'],frequency:['Frequency and workload','Частота и нагрузка','Frecuencia y carga'],
