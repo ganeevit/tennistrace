@@ -1,0 +1,23 @@
+{
+  "en": [
+    "An independent, offline-first interoperability project designed to restore functionality to discontinued Babolat Play and Babolat POP tennis sensors",
+    "Tennis Trace was created solely to let owners continue using their tennis sensors after the official servers shut down. The project is non-commercial and the application is free of charge.",
+    "Tennis Trace is independent of Babolat VS and PIQ. Neither company sponsors or endorses it. All trademarks belong to their respective owners. Brand and model names are used solely to identify compatible devices.",
+    "As a sports sensor owner, I created Tennis Trace so I could keep reading my training records and storing them locally after official support ended.",
+    "We welcome all feedback from owners of compatible devices."
+  ],
+  "ru": [
+    "Независимый проект, который позволяет снова пользоваться теннисными датчиками Babolat Play и Babolat POP без интернета.",
+    "Tennis Trace создан исключительно для обеспечения совместимости с датчиками после закрытия официальных серверов. Проект некоммерческий, приложение распространяется бесплатно.",
+    "Tennis Trace не связан с Babolat VS или PIQ. Ни одна из этих компаний не спонсирует и не одобряет проект. Все товарные знаки принадлежат их правообладателям. Названия марок и моделей используются только для обозначения совместимых устройств.",
+    "Я создал Tennis Trace как владелец спортивных датчиков, чтобы и после прекращения официальной поддержки считывать записи своих тренировок и хранить их у себя.",
+    "Будем рады любым отзывам владельцев совместимых устройств."
+  ],
+  "es": [
+    "Un proyecto independiente que permite volver a usar sin conexión los sensores de tenis Babolat Play y Babolat POP tras el fin de su soporte.",
+    "Tennis Trace se creó exclusivamente para mantener la compatibilidad con los sensores tras el cierre de los servidores oficiales. El proyecto no tiene fines comerciales y la aplicación es gratuita.",
+    "Tennis Trace es independiente de Babolat VS y de PIQ. Ninguna de las dos empresas patrocina ni respalda el proyecto. Todas las marcas pertenecen a sus respectivos titulares. Los nombres de las marcas y los modelos se utilizan únicamente para identificar los dispositivos compatibles.",
+    "Como propietario de sensores deportivos, creé Tennis Trace para poder seguir leyendo los registros de mis entrenamientos y guardándolos localmente tras el fin del soporte oficial.",
+    "Agradecemos cualquier comentario de los propietarios de dispositivos compatibles."
+  ]
+}

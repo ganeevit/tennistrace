@@ -1,0 +1,6 @@
+services:
+  journal:
+    build: .
+    ports:
+      - "127.0.0.1:${JOURNAL_PORT:-8795}:8795"
+    restart: unless-stopped

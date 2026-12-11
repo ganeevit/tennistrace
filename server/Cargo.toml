@@ -1,0 +1,9 @@
+[package]
+name = "tennis-trace-server"
+version = "0.8.1"
+edition = "2021"
+publish = false
+
+[profile.release]
+strip = true
+panic = "abort"
