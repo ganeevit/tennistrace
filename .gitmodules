@@ -1,3 +1,0 @@
-[submodule "connection-test"]
-	path = tests/connection-test
-	url = https://github.com/ganeevit/tennistrace-connection-test.git
